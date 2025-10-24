@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    width: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.container {
+    background: white;
+    min-height: 200px;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #666;
+    font-size: 14px;
+}
+
+.error {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.error p {
+    margin-bottom: 12px;
+    color: #d32f2f;
+}
+
+.error-message {
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+}
+
+.error button {
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.error button:hover {
+    background: #5568d3;
+}
+
+.menu-content {
+    padding: 20px;
+}
+
+.menu-item {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.menu-item .category {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #667eea;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.menu-item h3 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.menu-item p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.menu-item .price {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.menu-date {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-top: 1px solid #e0e0e0;
+}
+
+.no-menu {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.no-menu p {
+    font-size: 14px;
+    line-height: 1.6;
+}
