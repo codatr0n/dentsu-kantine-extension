@@ -3,6 +3,45 @@ const CONFIG = {
     apiUrl: 'https://app-dentsu-kitchen-prd-be.azurewebsites.net/api/Dish/GetDailyDishes'
 };
 
+function populateLanguageSelector() {
+    const languageSelect = document.getElementById('language');
+    
+    languageSelect.innerHTML = '';
+    
+    // Add each language from config
+    LANGUAGES.forEach(lang => {
+        const option = document.createElement('option');
+        option.value = lang.code;
+        option.textContent = `${lang.flag} ${lang.name}`;
+        languageSelect.appendChild(option);
+    });
+    
+    languageSelect.value = DEFAULT_LANGUAGE;
+}
+
+// Function to create translator instance
+const createTranslator = async (targetLanguage) => {
+    if (targetLanguage === DEFAULT_LANGUAGE) {
+        return null; // No translation needed
+    }
+    if (typeof Translator === 'undefined') {
+        console.warn('Translator library not loaded.');
+        return null;
+    }
+    try {
+        return await Translator.create({
+            sourceLanguage: DEFAULT_LANGUAGE,
+            targetLanguage: targetLanguage,
+        });
+    } catch (error) {
+        console.error('Error creating translator:', error);
+        return null;
+    }
+};
+let currentTranslator = null;
+
+
+
 // Main function to fetch and display menu
 async function loadMenu() {
     const loadingEl = document.getElementById('loading');
@@ -30,13 +69,12 @@ async function loadMenu() {
         const menuData = await response.json();
         console.log('Menu data received:', menuData);
 
-        // Display menu
-        loadingEl.style.display = 'none';
-
         if (menuData && (Array.isArray(menuData) ? menuData.length > 0 : Object.keys(menuData).length > 0)) {
-            displayMenu(menuData);
+            await displayMenu(menuData);
+            loadingEl.style.display = 'none';
             menuEl.style.display = 'block';
         } else {
+            loadingEl.style.display = 'none';
             displayNoMenu();
             menuEl.style.display = 'block';
         }
@@ -50,9 +88,17 @@ async function loadMenu() {
 }
 
 // Parse and display menu from API response
-function displayMenu(menuData) {
+async function displayMenu(menuData) {
     const menuEl = document.getElementById('menu');
     menuEl.innerHTML = '';
+    const translatorSelect = document.getElementById('language');
+    
+    try {
+        currentTranslator = await createTranslator(translatorSelect.value);
+    } catch (e) {
+        console.error('Error creating translator:', e);
+        currentTranslator = null;
+    }
 
     // Handle different possible response structures
     let dishes = [];
@@ -79,23 +125,39 @@ function displayMenu(menuData) {
     }
 
     // Display each dish
-    dishes.forEach(dish => {
+    const dishPromises = dishes.map(async (dish) => {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'menu-item';
 
-        // Extract dish name (try various possible field names)
         const dishName = dish.name || dish.dishName || dish.title || dish.Name || dish.DishName || 'Menu Item';
         const title = document.createElement('h3');
-        title.textContent = dishName;
+        if (currentTranslator) {
+            try {
+                title.textContent = await currentTranslator.translate(dishName);
+            } catch (e) {
+                console.error('Translation error:', e);
+                title.textContent = dishName;
+            }
+        } else {
+            title.textContent = dishName;
+        }
         itemDiv.appendChild(title);
 
-        // Extract description (try various possible field names)
         const description = dish.description || dish.Description || dish.details || dish.Details || dish.ingredients || dish.Ingredients;
         if (description) {
             const desc = document.createElement('p');
-            desc.textContent = description;
+            if (currentTranslator) {
+                try {
+                    desc.textContent = await currentTranslator.translate(description);
+                } catch (e) {
+                    console.error('Translation error:', e);
+                    desc.textContent = description;
+                }
+            } else {
+                desc.textContent = description;
+            }
             itemDiv.appendChild(desc);
-        }
+        } 
 
         // Extract price if available
         const price = dish.price || dish.Price;
@@ -114,9 +176,13 @@ function displayMenu(menuData) {
             categoryEl.textContent = category;
             itemDiv.insertBefore(categoryEl, title);
         }
-
-        menuEl.appendChild(itemDiv);
+        return itemDiv; 
     });
+
+    const dishElements = await Promise.all(dishPromises);
+    dishElements.forEach(itemDiv => menuEl.appendChild(itemDiv));
+
+
 
     // Add date footer
     const dateDiv = document.createElement('div');
@@ -158,9 +224,19 @@ function displayNoMenu() {
 
 // Retry button handler
 document.addEventListener('DOMContentLoaded', () => {
+    // Populate language selector first
+    populateLanguageSelector();
+    
+    // Load menu
     loadMenu();
 
+    // Add event listeners
     document.getElementById('retry')?.addEventListener('click', () => {
         loadMenu();
+    });
+    
+    document.getElementById('language')?.addEventListener('change', async (e) => {
+        console.log('Language changed to:', e.target.value);
+        await loadMenu();  
     });
 });
