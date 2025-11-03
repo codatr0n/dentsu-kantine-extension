@@ -1,11 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Dentsu Kantine Menu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Quick view of the daily lunch menu from Dentsu Kantine",
-  "permissions": [
-    "activeTab"
-  ],
   "host_permissions": [
     "https://dentsukantine.com/*",
     "https://app-dentsu-kitchen-prd-be.azurewebsites.net/*"

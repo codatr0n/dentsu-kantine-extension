@@ -5,7 +5,7 @@
 A Chrome browser extension that provides quick access to the daily menu from dentsukantine.com. The extension displays the menu in a clean popup interface without ordering functionality.
 
 **Status:** ✅ Working and tested
-**Version:** 1.0.0
+**Version:** 1.0.1
 **Approach:** API-based (direct JSON fetch from backend)
 
 ## Architecture
@@ -190,6 +190,20 @@ The extension does one thing well: show the menu quickly and clearly.
 3. **Console logging** - Essential for debugging extension issues
 4. **Manifest V3** - Required for modern Chrome extensions
 5. **Simple is better** - Vanilla JS is sufficient for small extensions
+
+### Chrome Web Store Compliance (v1.0.1)
+**Issue:** Initial submission rejected due to excessive permissions (Violation: Purple Potassium)
+- Extension requested `activeTab` permission but didn't use it
+- Chrome Web Store policy requires only necessary permissions
+
+**Resolution:**
+- Removed unused `activeTab` permission from manifest.json
+- Extension only needs `host_permissions` for API fetch requests
+- No functionality changes required
+
+**Policy Reference:** Extensions must request access to the narrowest permissions necessary. Don't "future proof" by requesting permissions for unimplemented features.
+
+**Result:** Minimal permission footprint - only network access to specific API domains
 
 ## Success Metrics
 
