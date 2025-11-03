@@ -30,6 +30,41 @@ header h1 {
     font-weight: 600;
 }
 
+.language-selector {
+    padding: 16px 20px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-selector label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.language-selector select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.language-selector select:hover {
+    border-color: #667eea;
+}
+
+.language-selector select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
 .loading {
     display: flex;
     flex-direction: column;
